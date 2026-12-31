@@ -150,6 +150,8 @@ No GitHub, em repositório privado, em 30/12/2026:
 - Um PR bom passou por todos os portões. Um PR com um erro de regra e um `eval` plantados foi reprovado pelos testes, pela mutação, pelo Semgrep e pelo título.
 - A regra da branch barrou o merge dos dois enquanto faltava check verde, e a etiqueta `revisado-por-humano` liberou o bom.
 - Depois do merge, o release-please abriu o PR de versão com o changelog, e os checks dele ficaram esperando aprovação, como descrito acima.
-- O Dependabot abriu PR. O `contexto-no-merge` rodou sem o secret e só avisou.
+- O Dependabot abriu PR.
+- Com `CLAUDE_CODE_OAUTH_TOKEN`, a revisão por IA achou os dois defeitos do PR ruim, comentou e reprovou; num PR correto, aprovou com um ajuste.
+- O `contexto-no-merge` comentou os quatro trechos que ficaram velhos quando a porta padrão mudou. Sem o secret, só avisou.
 
-Ainda não testado: a action do Claude com chave de verdade, o comentário dela no PR, PR vindo de fork e o deploy. A varredura do ZAP no macOS também não.
+Ainda não testado: `ANTHROPIC_API_KEY` no lugar do token, PR vindo de fork e o deploy. A varredura do ZAP no macOS também não.
