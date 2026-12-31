@@ -1,0 +1,40 @@
+# O que foi dito no vídeo
+
+- **1a** Que IA sem fluxo vira bagunça, todo mundo já sabe.
+- **1b** Você vai pedindo, ela vai fazendo, chega uma hora, ninguém mais sabe o que tem ali.
+- **1c** Vou te mostrar como eu trabalho com agente hoje, que é o que tem funcionado pra mim.
+- **2a** Antes de sair código, eu planejo. Escrevo o que eu quero e passo o contexto do projeto pro agente.
+- **2b** Boa parte já tá no repositório, no CLAUDE.md, nas rules, nas skills.
+- **2c** E tem o Graphify, que monta o grafo do projeto pro agente consultar, ao invés de sair dando grep em tudo.
+- **2d** Aí eu rodo a grill-with-docs, que é uma skill que fica me enchendo de perguntas sobre o plano até a gente se entender.
+- **2e** Uma decisão difícil de voltar atrás, ela já salva numa ADR, com o porquê.
+- **2f** Disso, saiu o PRD e a techspec, que eu faço com o Spec Kit.
+- **2g** E os testes e os evals eu deixo pronto antes, porque é por eles que eu sei se acabou ou não.
+- **3a** Com isso na mão, já dá pra construir. Eu abro o Orca, uma ADE,
+- **3b** e ele distribui as tarefas. Uma parte vai pro Claude Code, outra vai pro Cursor, outra vai pra subagentes.
+- **3c** Cada um escreve, roda o teste, quebra, arruma, roda de novo.
+- **3d** Eles usam MCPs pra acessar ferramentas de fora.
+- **3e** E o lint e o format eu deixo em hook, porque ele roda mesmo se o agente esquecer.
+- **3f** Só que eu não solto tudo de uma vez. Primeiro ele só sugere. Depois ele escreve e pede autorização.
+- **3g** E com o tempo e com a qualidade das entregas que eu estou vendo, eu deixo ele começar a ir sozinho.
+- **4a** Aí o agente fala que terminou, beleza, mas aí eu não subo só porque ele falou que terminou.
+- **4b** Ele passa por teste de carga, complexidade ciclomática,
+- **4c** dependência e por teste de mutação,
+- **4d** que seria colocar bug no código de propósito e ver se algum teste reclama.
+- **4e** E tem a parte de segurança também, com pentests
+- **4f** e o OWASP Top 10.
+- **4g** E depois ele abre o PR, outra IA revisa.
+- **4h** O GitHub Actions roda os testes e o changelog sai sozinho.
+- **4i** Se alguma coisa reprovar, ele volta pro agente arrumar.
+- **4j** Se passou, é merge e deploy.
+- **5a** E em produção continua, o app gera log, trace, métrica.
+- **5b** Os logs passam pelo Beats e pelo Logstash e caem no Elasticsearch
+- **5c** e eu olho pelo Kibana.
+- **5d** Só que eu não fico lendo log lá o dia inteiro, tem um agente que faz isso.
+- **5e** Ele junta os erros parecidos e me diz qual a causa provável
+- **5f** e já abre uma issue com a stack, o trace id e o palpite dele.
+- **6a** Se for um bugzinho pontual, o próprio agente corrige.
+- **6b** Agora, se mexe no produto, eu volto lá pro começo e faço uma spec nova.
+- **6c** E todo merge atualiza a documentação e o contexto, porque senão o próximo agente começa com uma informação velha.
+- **7a** E é assim que eu tô trabalhando hoje.
+- **7b** Tem o fluxo completo com o diagrama e os arquivos pra você usar no seu repositório. Se quiser, comenta QUERO aqui embaixo que eu te envio.
