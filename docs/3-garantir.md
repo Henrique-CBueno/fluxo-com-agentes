@@ -48,6 +48,8 @@ Os limites são ponto de partida, não padrão de mercado. Meça o seu projeto, 
 
 **Carga.** É um teste pequeno, com o app e o gerador na mesma máquina. Pega queda grande de desempenho, não diz quanta gente a produção aguenta. O resultado no GitHub varia de uma execução para outra, então deixe folga no limite.
 
+**Dependências.** A conferência de assinatura consulta o registro do npm e às vezes falha por instabilidade: no nosso teste, acusou dois pacotes que passaram no mesmo minuto em outro PR. Por isso o script tenta duas vezes. Se as duas falharem, não ignore: confira o pacote antes do merge.
+
 **Agente e portão.** Não deixe o agente afrouxar limite, teste ou eval para passar. A revisão por IA procura isso, mas olhe você também qualquer mudança em `qualidade/`, `evals/` e `.github/`.
 
 ## Segurança: o que isto cobre e o que não cobre
@@ -143,4 +145,11 @@ Em 30/12/2026, em Linux com Node 22:
 - A do contexto no merge, também local, com um script e uma variável renomeados: apontou os quatro trechos velhos no `CLAUDE.md` e no README.
 - O kit instalado sobre uma cópia do exemplo: lint, format, tipos, testes, evals, complexidade, dependências, Semgrep e gitleaks passaram.
 
-Não testado, porque só roda no GitHub: a action do Claude de ponta a ponta, o comentário no PR, o release-please, a regra da branch, o Dependabot e o deploy. A varredura do ZAP no macOS também não foi testada.
+No GitHub, em repositório privado, em 30/12/2026:
+
+- Um PR bom passou por todos os portões. Um PR com um erro de regra e um `eval` plantados foi reprovado pelos testes, pela mutação, pelo Semgrep e pelo título.
+- A regra da branch barrou o merge dos dois enquanto faltava check verde, e a etiqueta `revisado-por-humano` liberou o bom.
+- Depois do merge, o release-please abriu o PR de versão com o changelog, e os checks dele ficaram esperando aprovação, como descrito acima.
+- O Dependabot abriu PR. O `contexto-no-merge` rodou sem o secret e só avisou.
+
+Ainda não testado: a action do Claude com chave de verdade, o comentário dela no PR, PR vindo de fork e o deploy. A varredura do ZAP no macOS também não.

@@ -19,7 +19,7 @@
     "complexidade": "eslint --config qualidade/complexidade.config.mjs .",
     "mutacao": "stryker run qualidade/stryker.config.json",
     "carga": "node qualidade/com-app.mjs node qualidade/carga.mjs",
-    "dependencias": "npm audit --audit-level=high && npm audit signatures",
+    "dependencias": "npm audit --audit-level=high && (npm audit signatures || npm audit signatures)",
     "seguranca": "bash qualidade/seguranca.sh tudo"
   },
   "devDependencies": {
