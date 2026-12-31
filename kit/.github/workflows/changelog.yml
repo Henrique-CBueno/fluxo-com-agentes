@@ -1,0 +1,28 @@
+# Changelog automático com release-please: a cada merge, ele mantém aberto um PR de versão com o
+# CHANGELOG.md atualizado. Fazer merge desse PR cria a tag e a release.
+name: changelog
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          release-type: node
+          # Sem RELEASE_TOKEN funciona, mas os checks do PR de versão esperam alguém aprovar a execução.
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}

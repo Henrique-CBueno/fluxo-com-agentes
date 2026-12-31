@@ -1,0 +1,22 @@
+# O changelog sai do título do PR (merge por squash). Título fora do padrão some do changelog.
+name: titulo-do-pr
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  titulo-do-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          padrao='^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert)(\([^)]+\))?!?: .+'
+          if [[ ! $TITULO =~ $padrao ]]; then
+            echo '::error::Use Conventional Commits no título, por exemplo "feat: cupom no checkout" ou "fix: cupom vencido passava".'
+            exit 1
+          fi

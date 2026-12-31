@@ -32,10 +32,7 @@ O fluxo de 5 etapas é o relato do autor do canal. As fontes abaixo confirmam o 
 - "IA sem fluxo vira bagunça" e "o que tem funcionado pra mim" são opinião e experiência do autor, não dado.
 - A ordem das etapas, a escada `sugere → pede aprovação → age sozinho`, o agente de logs, a issue automática e a atualização a cada merge são desenho do fluxo, não recurso pronto das ferramentas citadas.
 
-## Não confirmado ou fora do roteiro
+## Atenção aos nomes
 
-- **Traces por Beats:** a [página do Beats](https://www.elastic.co/beats) fala em "logs and metrics". Na Elastic, traces ficam na [área de APM](https://www.elastic.co/docs/solutions/observability/apm). O briefing não diz como eles são coletados, então a tela não liga traces ao Beats.
-- **Origem de "vibe coding":** a busca atribui o termo a um post de Andrej Karpathy de 02/02/2025, mas o post original não abriu. Ficou fora da fala.
-- **Graphify:** há mais de um projeto com esse nome. Assumimos o da Graphify-Labs, feito para agentes de código.
-- **grill-with-docs:** o autor falou "grill-me-docs". Não achamos skill com esse nome exato; a que faz perguntas e grava ADRs é a `grill-with-docs`. Falta o autor confirmar.
-- **Orca:** também há homônimos. Assumimos o da stablyai.
+- Há mais de um projeto chamado Graphify e mais de um chamado Orca. Aqui são o da Graphify-Labs e o da stablyai.
+- O Beats leva logs e métricas. Na Elastic, traces ficam na [área de APM](https://www.elastic.co/docs/solutions/observability/apm).

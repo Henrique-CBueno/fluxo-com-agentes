@@ -1,0 +1,22 @@
+# As actions estão presas por SHA. O Dependabot abre o PR quando sai versão nova,
+# depois de 7 dias: pacote comprometido costuma ser descoberto nos primeiros.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      desenvolvimento:
+        dependency-type: development

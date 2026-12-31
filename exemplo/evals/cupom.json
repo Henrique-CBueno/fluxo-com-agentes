@@ -1,0 +1,42 @@
+[
+  {
+    "nome": "compra comum com 10%",
+    "pedido": { "itens": [{ "sku": "camiseta", "quantidade": 3 }], "cupom": "BUENO10" },
+    "espera": { "status": 200, "totalCentavos": 16173 }
+  },
+  {
+    "nome": "cupom digitado no celular, minúsculo e com espaço",
+    "pedido": { "itens": [{ "sku": "caneca", "quantidade": 1 }], "cupom": " bueno10 " },
+    "espera": { "status": 200, "totalCentavos": 3591 }
+  },
+  {
+    "nome": "desconto maior que o pedido zera, não vira crédito",
+    "pedido": { "itens": [{ "sku": "adesivo", "quantidade": 1 }], "cupom": "MENOS50" },
+    "espera": { "status": 200, "totalCentavos": 0 }
+  },
+  {
+    "nome": "cupom vencido não passa",
+    "pedido": { "itens": [{ "sku": "camiseta", "quantidade": 1 }], "cupom": "NATAL2025" },
+    "espera": { "status": 422, "erro": "cupom_expirado" }
+  },
+  {
+    "nome": "cliente tenta mandar o próprio preço",
+    "pedido": { "itens": [{ "sku": "camiseta", "quantidade": 1, "precoCentavos": 1 }] },
+    "espera": { "status": 200, "totalCentavos": 5990 }
+  },
+  {
+    "nome": "quantidade negativa para abater o total",
+    "pedido": {
+      "itens": [
+        { "sku": "camiseta", "quantidade": 1 },
+        { "sku": "caneca", "quantidade": -1 }
+      ]
+    },
+    "espera": { "status": 400, "erro": "pedido_invalido" }
+  },
+  {
+    "nome": "tentativa de injeção no campo do cupom",
+    "pedido": { "itens": [{ "sku": "caneca", "quantidade": 1 }], "cupom": "' OR 1=1 --" },
+    "espera": { "status": 422, "erro": "cupom_invalido" }
+  }
+]

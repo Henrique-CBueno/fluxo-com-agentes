@@ -1,0 +1,103 @@
+# Etapa 3: testes e portões em todo PR.
+# Os scripts npm são os do seu package.json. Script que falta reprova o passo:
+# crie o script ou apague o passo aqui, para a escolha ficar escrita.
+name: portoes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portoes-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  codigo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - id: instalar
+        run: npm ci
+      # Cada passo roda mesmo se o anterior falhar, para o agente ver tudo de uma vez.
+      - run: npm run lint
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+      - run: npm run format:check
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+      - run: npm run typecheck
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+      - run: npm test
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+      - run: npm run evals
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+      - run: npm run complexidade
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+      - run: npm run dependencias
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+
+  mutacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run mutacao
+
+  carga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run carga
+
+  seguranca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # segredo apagado continua no histórico
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: bash qualidade/seguranca.sh tudo
+
+  # O único check deste arquivo que a proteção da branch precisa exigir.
+  tudo-verde:
+    if: ${{ always() }}
+    needs: [codigo, mutacao, carga, seguranca]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - env:
+          RESULTADOS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "codigo, mutacao, carga, seguranca: $RESULTADOS"
+          for resultado in $RESULTADOS; do
+            [[ $resultado == success ]] || exit 1
+          done

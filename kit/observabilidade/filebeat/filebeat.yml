@@ -1,0 +1,10 @@
+filebeat.inputs:
+  - type: filestream
+    id: app
+    paths:
+      - /logs/app.log
+      - /logs/app.log.*   # arquivos rotacionados
+    prospector.scanner.exclude_files: ['\.gz$']
+
+output.logstash:
+  hosts: ["logstash:5044"]

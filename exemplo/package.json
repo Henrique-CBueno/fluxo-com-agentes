@@ -1,0 +1,34 @@
+{
+  "name": "checkout-com-cupom",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "App de exemplo do fluxo com agentes: cupom no checkout",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "evals": "node evals/rodar.ts",
+    "complexidade": "eslint --config qualidade/complexidade.config.mjs .",
+    "mutacao": "stryker run qualidade/stryker.config.json",
+    "carga": "node qualidade/com-app.mjs node qualidade/carga.mjs",
+    "dependencias": "npm audit --audit-level=high && npm audit signatures",
+    "seguranca": "bash qualidade/seguranca.sh tudo"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.3.0",
+    "@stryker-mutator/tap-runner": "^10.3.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}

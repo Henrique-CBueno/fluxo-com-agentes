@@ -1,0 +1,13 @@
+reports/
+.stryker-tmp/
+logs/
+CHANGELOG.md
+
+# Arquivos do kit
+.claude/
+.github/
+observabilidade/
+qualidade/
+docs/adr/
+docs/specs/
+CLAUDE.md

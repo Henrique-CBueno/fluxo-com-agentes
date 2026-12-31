@@ -1,0 +1,14 @@
+{
+  "comando": ["npm", "start"],
+  "porta": 3187,
+  "saude": "/saude",
+  "carga": {
+    "metodo": "POST",
+    "caminho": "/checkout",
+    "corpo": { "itens": [{ "sku": "camiseta", "quantidade": 2 }], "cupom": "BUENO10" },
+    "segundos": 10,
+    "conexoes": 20,
+    "p95Ms": 200,
+    "maxErrosPct": 1
+  }
+}

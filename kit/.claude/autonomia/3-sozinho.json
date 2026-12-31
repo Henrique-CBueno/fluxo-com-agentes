@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm test *)",
+      "Bash(npm run lint)",
+      "Bash(npm run format:check)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run evals)",
+      "Bash(npm run complexidade)",
+      "Bash(npm run dependencias)",
+      "Bash(npm run format)",
+      "Bash(npm run mutacao)",
+      "Bash(npm run carga)",
+      "Bash(git switch -c *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(npm install *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/.claude/autonomia/**)",
+      "Edit(/.claude/hooks/**)",
+      "Bash(node .claude/autonomia/*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(gh pr merge *)",
+      "Bash(npm publish *)"
+    ]
+  }
+}

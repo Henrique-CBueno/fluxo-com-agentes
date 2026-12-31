@@ -1,0 +1,34 @@
+# Deploy depois do merge. Desligado até você preencher o passo "Publicar" e criar a variável
+# DEPLOY_ATIVO=true em Settings > Secrets and variables > Actions > Variables.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.DEPLOY_ATIVO == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: producao # aqui dá para exigir aprovação e guardar os segredos do deploy
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publicar
+        run: |
+          echo "::error::Troque este passo pelo comando de deploy do seu projeto."
+          exit 1
+      - name: Conferir se subiu
+        env:
+          URL_DE_SAUDE: ${{ vars.URL_DE_SAUDE }}
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "$URL_DE_SAUDE"

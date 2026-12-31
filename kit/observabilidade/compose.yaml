@@ -1,0 +1,96 @@
+# Pilha de logs para rodar na sua máquina: Filebeat -> Logstash -> Elasticsearch -> Kibana.
+# Não é configuração de produção. Veja docs/4-operar.md do fluxo.
+# Antes da primeira vez: bash observabilidade/preparar.sh
+name: observabilidade
+
+x-comum: &comum
+  restart: unless-stopped
+  logging:
+    options: { max-size: "10m", max-file: "2" }
+
+services:
+  elasticsearch:
+    <<: *comum
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION:?rode preparar.sh}
+    environment:
+      discovery.type: single-node
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?rode preparar.sh}
+      # Usuário e senha ligados. Sem TLS porque a porta só existe em 127.0.0.1
+      # e na rede interna do Docker. Se for expor, ligue o TLS antes.
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.ml.enabled: "false"
+      # O padrão é em % do disco e trava notebook com disco quase cheio.
+      cluster.routing.allocation.disk.watermark.low: 3gb
+      cluster.routing.allocation.disk.watermark.high: 2gb
+      cluster.routing.allocation.disk.watermark.flood_stage: 1gb
+    ports: ["127.0.0.1:${ES_PORT:-9200}:9200"]
+    volumes: ["es-dados:/usr/share/elasticsearch/data"]
+    mem_limit: 1200m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -u elastic:$$ELASTIC_PASSWORD 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=3s'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  # Roda uma vez e sai: cria os usuários com permissão mínima e a retenção dos logs.
+  acessos:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    environment:
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+      KIBANA_PASSWORD: ${KIBANA_PASSWORD:?rode preparar.sh}
+      LOGSTASH_PASSWORD: ${LOGSTASH_PASSWORD:?rode preparar.sh}
+      AGENTE_LOGS_PASSWORD: ${AGENTE_LOGS_PASSWORD:?rode preparar.sh}
+      RETENCAO_LOGS: ${RETENCAO_LOGS:-14d}
+    volumes: ["./elasticsearch/acessos.sh:/acessos.sh:ro"]
+    entrypoint: ["bash", "/acessos.sh"]
+    mem_limit: 128m
+
+  logstash:
+    <<: *comum
+    image: docker.elastic.co/logstash/logstash:${STACK_VERSION}
+    depends_on:
+      acessos: { condition: service_completed_successfully }
+    environment:
+      LS_JAVA_OPTS: -Xms256m -Xmx256m
+      LOGSTASH_PASSWORD: ${LOGSTASH_PASSWORD}
+      XPACK_MONITORING_ENABLED: "false"
+    volumes: ["./logstash/pipeline:/usr/share/logstash/pipeline:ro"]
+    mem_limit: 900m
+
+  filebeat:
+    <<: *comum
+    image: docker.elastic.co/beats/filebeat:${STACK_VERSION}
+    depends_on: [logstash]
+    # strict.perms=false: o arquivo montado pertence a você, não ao usuário do contêiner.
+    command: ["-e", "--strict.perms=false"]
+    volumes:
+      - ./filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ${LOGS_DIR:-../logs}:/logs:ro
+      - filebeat-dados:/usr/share/filebeat/data
+    mem_limit: 256m
+
+  kibana:
+    <<: *comum
+    image: docker.elastic.co/kibana/kibana:${STACK_VERSION}
+    depends_on:
+      acessos: { condition: service_completed_successfully }
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${KIBANA_PASSWORD}
+      TELEMETRY_OPTIN: "false"
+    ports: ["127.0.0.1:${KIBANA_PORT:-5601}:5601"]
+    mem_limit: 1400m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:5601/api/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  es-dados:
+  filebeat-dados:

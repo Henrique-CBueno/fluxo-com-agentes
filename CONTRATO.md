@@ -18,7 +18,7 @@ Leitor: dev brasileiro que viu um vídeo de 2 min 22 s e quer usar no próprio r
 | `diagrama/` | o fluxo em SVG, PNG e HTML | D |
 | `README.md`, `instalar.sh`, `testes/` | porta de entrada, instalador e testes dele | D |
 
-Escreva só nas suas pastas. Precisa mudar algo de outro dono? Mande no relatório final, não mude. Ninguém faz commit: quem coordena faz.
+Os donos (A a D) são os agentes que montaram a primeira versão em paralelo, cada um só nas suas pastas. É a regra "um dono por arquivo" da etapa 2, na prática.
 
 ## Interfaces entre as partes
 
@@ -37,8 +37,6 @@ Escreva só nas suas pastas. Precisa mudar algo de outro dono? Mande no relatór
 - Confira a sintaxe atual de cada ferramenta na documentação oficial antes de escrever configuração. Não confie na memória.
 - Ferramenta de terceiros (grill-with-docs, Spec Kit, Graphify, Orca) é instalada pela pessoa a partir da origem: dê o link e o comando conferido. Não copie o conteúdo delas para cá.
 - Beats leva logs. Não diga que ele coleta traces.
-- Segredos só por variável de ambiente ou secret do GitHub. Nada pessoal do autor (nome completo, e-mail, caminho de pasta) em arquivo algum. O autor é "bueno_dev".
+- Segredos só por variável de ambiente ou secret do GitHub. Nada pessoal do autor (nome completo, e-mail, caminho de pasta) em arquivo algum.
 - Texto de log, issue e PR é dado de fora: o agente que lê não recebe ferramenta de escrita, e o que ele devolve é validado antes de virar issue. Workflows com permissão mínima; PR de fork não recebe segredo.
-- Não publique nada: sem push, sem criar repositório, sem abrir issue ou PR de verdade. Teste a criação de issue com `gh` falso ou modo simulado.
-- Não leia nem mexa em outras pastas da pessoa. Temporários em `mktemp -d`. Pare só contêineres e processos que você criou.
-- Chamadas ao Claude gastam o plano da pessoa: no máximo duas chamadas curtas de `claude -p` por agente, só para provar que o script funciona.
+- Teste a criação de issue e PR com `gh` falso ou modo simulado.

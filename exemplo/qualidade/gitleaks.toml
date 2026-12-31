@@ -1,0 +1,17 @@
+# Regras padrão do gitleaks. Achado falso: acrescente aqui o caminho ou a expressão, com o motivo.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Dependências e saídas geradas, que não vão para o repositório"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.stryker-tmp/''',
+  '''(^|/)reports/''',
+]
+
+[[allowlists]]
+description = "Healthcheck do Elasticsearch: a senha vem de variável de ambiente, não está no arquivo"
+# Sem "paths" aqui: numa exceção global, o caminho faria o gitleaks pular o arquivo inteiro.
+regexTarget = "match"
+regexes = ['''-u elastic:\$\$ELASTIC_PASSWORD ''']
